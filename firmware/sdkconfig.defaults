@@ -1,0 +1,37 @@
+# ESP-IDF sdkconfig defaults for Rescue Node
+# Run `idf.py menuconfig` to set secrets; this file only sets safe defaults.
+# DO NOT commit sdkconfig (it contains Wi-Fi credentials). Only commit this file.
+
+# Target
+CONFIG_IDF_TARGET="esp32s3"
+
+# PSRAM (required for model weights + dual frame buffers)
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_MALLOC=y
+
+# Camera
+CONFIG_CAMERA_MODULE_ESP_S3_EYE=y
+
+# Application config (set real values via menuconfig or KConfig)
+CONFIG_MQTT_BROKER_URI="mqtts://REPLACE_WITH_IOT_ENDPOINT:8883"
+CONFIG_DEVICE_ID="node-01"
+
+# Ultrasonic GPIO — update after hardware brings-up
+CONFIG_HC_SR04_TRIG_GPIO=41
+CONFIG_HC_SR04_ECHO_GPIO=42
+
+# Detection parameters
+CONFIG_ULTRASONIC_TRIGGER_CM=200
+CONFIG_DETECTION_THRESHOLD=75   # stored as integer (divide by 100 for float)
+CONFIG_DETECTION_HOLD_MS=8000
+
+# Wi-Fi — set via menuconfig, never hardcode here
+# CONFIG_WIFI_SSID and CONFIG_WIFI_PASSWORD intentionally omitted
+
+# Log level
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# FreeRTOS tick rate
+CONFIG_FREERTOS_HZ=1000

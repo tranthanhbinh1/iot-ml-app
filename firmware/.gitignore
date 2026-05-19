@@ -1,0 +1,14 @@
+# ESP-IDF generated files
+build/
+sdkconfig          # contains Wi-Fi credentials
+*.bin
+*.elf
+*.map
+
+# AWS IoT device certificates — provision manually, never commit
+certs/*.pem
+certs/*.key
+certs/*.crt
+
+# VS Code IDF extension
+.vscode/

@@ -14,7 +14,6 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
 lib64/
 parts/
 sdist/
@@ -216,3 +215,40 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ── Node / CDK / Web ──────────────────────────────────────────────────────────
+node_modules/
+dist/
+cdk.out/
+*.js.map
+*.d.ts
+infra/dist/
+web/dist/
+
+# ── Secrets & environment ─────────────────────────────────────────────────────
+.env.local
+*.pem
+*.key
+*.crt
+secrets/
+
+# ── ESP-IDF firmware ─────────────────────────────────────────────────────────
+firmware/build/
+firmware/sdkconfig
+firmware/*.bin
+firmware/*.elf
+firmware/*.map
+firmware/certs/*.pem
+firmware/certs/*.key
+firmware/certs/*.crt
+
+# ── Models ───────────────────────────────────────────────────────────────────
+models/.venv/
+models/exported/
+models/calibration_images/
+models/memory_report.md
+
+# ── OS / editor ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
